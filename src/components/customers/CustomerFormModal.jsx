@@ -45,22 +45,22 @@ const CustomerFormModal = ({ customer, onSave, onClose }) => {
       onClose={onClose}
       validate={validateCustomerForm}
       renderHeader={(formData, close, loading) => (
-        <div className="relative overflow-hidden rounded-t-2xl bg-gradient-to-br from-emerald-600 to-emerald-800 px-6 pt-6 pb-5">
-          <div className="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/5" />
-          <div className="absolute right-8 bottom-0 w-12 h-12 rounded-full bg-white/5" />
+        <div className="relative overflow-hidden rounded-t-[26px] border-b border-emerald-100 bg-gradient-to-br from-emerald-50 to-teal-100 px-6 pb-5 pt-6">
+          <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-emerald-200/30" />
+          <div className="absolute bottom-0 right-8 h-12 w-12 rounded-full bg-white/50" />
           <div className="relative flex items-start justify-between gap-3">
             <div>
-              <h2 className="font-bold text-white text-[15px] leading-tight">
+              <h2 className="text-[15px] font-bold leading-tight text-slate-900">
                 {isEdit ? 'Modifier le client' : 'Nouveau client'}
               </h2>
-              <p className="text-[11px] text-emerald-100 mt-0.5">
+              <p className="mt-0.5 text-[11px] text-emerald-800">
                 {isEdit ? `Édition · ${customer?.firstName} ${customer?.lastName}` : 'Remplissez les informations du client'}
               </p>
             </div>
             <button
               onClick={close}
               disabled={loading}
-              className="p-1.5 text-emerald-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors mt-0.5 flex-shrink-0"
+              className="mt-0.5 flex-shrink-0 rounded-lg p-1.5 text-emerald-700 transition-colors hover:bg-white hover:text-emerald-900"
             >
               <X size={16} />
             </button>

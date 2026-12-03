@@ -60,25 +60,25 @@ const ServicePriceFormModal = ({ servicePrice, onSave, onClose }) => {
       onClose={onClose}
       validate={validateServicePriceForm}
       renderHeader={(formData, close, loading) => (
-        <div className="relative overflow-hidden rounded-t-2xl bg-gradient-to-br from-slate-800 to-slate-900 px-6 pt-6 pb-5">
-          <div className="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/5" />
-          <div className="absolute right-8 bottom-0 w-12 h-12 rounded-full bg-white/5" />
+        <div className="relative overflow-hidden rounded-t-[26px] border-b border-amber-100 bg-gradient-to-br from-amber-50 to-orange-100 px-6 pb-5 pt-6">
+          <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-amber-200/30" />
+          <div className="absolute bottom-0 right-8 h-12 w-12 rounded-full bg-white/50" />
           <div className="relative flex items-start justify-between gap-3">
             <div className="flex items-center gap-3.5">
               <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0 ring-1 ring-white/10">
                 <Coins size={20} className="text-white/70" />
               </div>
               <div>
-                <h2 className="font-bold text-white text-[15px] leading-tight">
+                <h2 className="text-[15px] font-bold leading-tight text-slate-900">
                   {isEdit ? 'Modifier le tarif' : 'Nouveau tarif de service'}
                 </h2>
-                <p className="text-[11px] text-slate-400 mt-0.5">{subtitle}</p>
+                <p className="mt-0.5 text-[11px] text-amber-800">{subtitle}</p>
               </div>
             </div>
             <button
               onClick={close}
               disabled={loading}
-              className="p-1.5 text-slate-500 hover:text-white hover:bg-white/10 rounded-lg transition-colors mt-0.5 flex-shrink-0"
+              className="mt-0.5 flex-shrink-0 rounded-lg p-1.5 text-amber-700 transition-colors hover:bg-white hover:text-amber-900"
             >
               <X size={16} />
             </button>

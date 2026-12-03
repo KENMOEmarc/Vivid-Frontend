@@ -65,16 +65,16 @@ const CustomerOrderFeedbackModal = ({ order, onClose, onSubmitted }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md max-h-[85vh] flex flex-col">
-        <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-slate-100 flex-shrink-0">
+      <div className="flex max-h-[85vh] w-full max-w-md flex-col rounded-[26px] border border-white/70 bg-slate-100/95 shadow-2xl shadow-slate-950/25 backdrop-blur-xl">
+        <div className="flex flex-shrink-0 items-center justify-between rounded-t-[26px] border-b border-rose-100 bg-gradient-to-br from-rose-50 to-pink-100 px-6 pb-4 pt-5">
           <div>
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <MessageSquareHeart size={15} className="text-pink-500" />
+              <MessageSquareHeart size={15} className="text-rose-600" />
               Donner mon avis
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">Commande #{order.id}</p>
           </div>
-          <button onClick={onClose} className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg">
+          <button onClick={onClose} className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-white hover:text-slate-900">
             <X size={16} />
           </button>
         </div>
@@ -153,7 +153,7 @@ const CustomerOrderFeedbackModal = ({ order, onClose, onSubmitted }) => {
                   maxLength={2000}
                   rows={4}
                   placeholder="Qu'avez-vous pensé de notre service ?"
-                  className="w-full text-sm rounded-xl border border-slate-200 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-300 resize-none"
+                  className="w-full resize-none rounded-[14px] border border-white bg-white/80 px-3 py-3 text-sm text-slate-900 shadow-sm focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-100"
                 />
               </div>
             </div>
