@@ -11,3 +11,4 @@ dist/
 .next/
 out/
 .docusaurus/s
+/.github/copilot-instructions.md
