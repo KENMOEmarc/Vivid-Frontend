@@ -1,44 +1,44 @@
-## Description des changements
+## Description
 
-Décrivez brièvement les changements apportés.
+Briefly describe the changes.
 
-Issue liée : Closes #
+Related issue: Closes #
 
-## Type de changement
+## Type of change
 
-- [ ] Correctif de bug
-- [ ] Nouvelle fonctionnalité
+- [ ] Bug fix
+- [ ] New feature
 - [ ] Refactoring
 - [ ] Documentation
-- [ ] Autre (précisez) :
+- [ ] Other (please specify):
 
-## Checklist de validation
+## Validation checklist
 
-- [ ] Mon code suit les conventions de style du projet.
-- [ ] J'ai effectué une auto-révision de mon code.
-- [ ] J'ai commenté mon code lorsque c'était nécessaire.
-- [ ] Mes changements ne génèrent pas de nouvel avertissement.
-- [ ] J'ai ajouté des tests lorsque c'était pertinent.
-- [ ] Les tests nouveaux et existants passent, ou leur absence est expliquée ci-dessous.
+- [ ] My code follows the project's style conventions.
+- [ ] I have reviewed my own changes.
+- [ ] I have added comments where necessary.
+- [ ] My changes introduce no new warnings.
+- [ ] I have added tests where appropriate.
+- [ ] New and existing tests pass, or their absence is explained below.
 
-## Tests effectués
+## Tests performed
 
-Décrivez les scénarios vérifiés et les commandes exécutées.
+Describe the scenarios verified and the commands run.
 
 ```text
 ...
 ```
 
-Si aucun test automatisé n'a été exécuté, indiquez pourquoi.
+If no automated tests were run, explain why.
 
-## Captures d'écran ou vidéos
+## Screenshots or videos
 
-Pour les changements d'interface, ajoutez si possible des captures avant/après ou une vidéo.
+For UI changes, include before-and-after screenshots or a video if possible.
 
-## Notes pour le reviewer
+## Reviewer notes
 
-Indiquez les points d'attention particuliers ou les questions destinées aux reviewers.
+Call out any areas that need special attention or questions for reviewers.
 
-## Liens utiles
+## Useful links
 
-Ajoutez la documentation, les discussions ou les références associées.
+Add any related documentation, discussions, or references.
