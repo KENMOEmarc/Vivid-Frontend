@@ -45,7 +45,7 @@ const FEATURES = [
     icon: ScrollText,
     color: 'bg-amber-50 text-amber-600',
     title: 'Tarifs des services',
-    desc: "Définissez un tarif par catégorie de vêtement et par service — lavage, repassage, nettoyage à sec, teinture.",
+    desc: "Définissez un tarif par catégorie de vêtement et par service lavage, repassage, nettoyage à sec, teinture.",
   },
   {
     icon: UserCog,
@@ -146,7 +146,7 @@ const LandingPage = () => {
             </h1>
 
             <p className="mt-6 text-blue-200 text-base sm:text-lg max-w-2xl mx-auto">
-              Commandes, tickets, stocks, tarifs et notifications clients — tout centralisé
+              Commandes, tickets, stocks, tarifs et notifications clients, le tout centralisé
               dans une seule plateforme, pensée pour les métiers du pressing.
             </p>
 
@@ -264,7 +264,7 @@ const LandingPage = () => {
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">Tout ce dont vous avez besoin</h2>
           <p className="mt-3 text-slate-500">
             De la prise en charge des commandes au suivi financier, en passant par les stocks et
-            les notifications clients — tout est centralisé dans Vividela.
+            les notifications clients, tout est centralisé dans Vividela.
           </p>
         </div>
 
@@ -398,7 +398,7 @@ const LandingPage = () => {
               Un tarif pour chaque vêtement, chaque service
             </h2>
             <p className="mt-4 text-slate-500">
-              Configurez vos prix par catégorie de vêtement — chemise, pantalon, robe, costume —
+              Configurez vos prix par catégorie de vêtement, chemise, pantalon, robe, costume
               et par type de service : lavage, repassage, nettoyage à sec, teinture, retouche.
             </p>
             <div className="mt-6 space-y-3">
@@ -478,7 +478,7 @@ const LandingPage = () => {
             <Star size={14} className="fill-amber-300 text-amber-300" />
             <span className="ml-2 flex items-center gap-1">
               <CheckCircle2 size={14} />
-              Déjà adopté par des équipes pressing
+              Vividela, Fil et Vapeur.
             </span>
           </div>
         </div>
