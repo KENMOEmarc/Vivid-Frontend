@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { toast } from 'react-toastify'
-import { Tag, TriangleAlert, Ruler, Loader2, PackagePlus, Triangle } from 'lucide-react'
-import { MEASUREMENT_UNITS, MEASUREMENT_UNIT_LABELS } from '../../utils/constants'
+import { ArrowRight, Tag, TriangleAlert, Ruler, Loader2, PackagePlus } from 'lucide-react'
+import { MEASUREMENT_UNITS, MEASUREMENT_UNIT_LABELS, ROUTES } from '../../utils/constants'
 import { validateProductForm } from '../../validations/productValidations'
 
 // ─── Styles ──────────────────────────────────────────────────────────────────
 const INPUT_BASE =
-  'w-full pr-4 py-2.5 border rounded-lg text-sm transition-colors focus:outline-none focus:ring-2 disabled:bg-slate-50 disabled:cursor-not-allowed'
+  'h-[52px] w-full rounded-[14px] border bg-white/80 py-3 pr-4 text-sm text-slate-900 shadow-sm shadow-slate-900/[0.03] transition focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60'
 
 const INITIAL_FORM = {
   name: '',
@@ -94,10 +95,10 @@ const ProductForm = ({
   const fieldClass = (name) =>
     `${INPUT_BASE} pl-10 ${
       !formData[name]
-        ? 'border-slate-300 focus:border-blue-500 focus:ring-blue-100'
+        ? 'border-white focus:border-cyan-500 focus:ring-cyan-100'
         : fieldErrors[name]
-          ? 'border-red-400 focus:border-red-400 focus:ring-red-100 bg-red-50'
-          : 'border-green-400 focus:border-green-400 focus:ring-green-100'
+          ? 'border-red-400 bg-red-50/90 focus:border-red-400 focus:ring-red-100'
+          : 'border-emerald-400 focus:border-emerald-400 focus:ring-emerald-100'
     }`
 
   // ── Sous-composants internes ───────────────────────────────────────────
@@ -114,17 +115,17 @@ const ProductForm = ({
 
   // ── Rendu ──────────────────────────────────────────────────────────────
   return (
-    <div className="bg-white rounded-2xl shadow-lg border border-slate-100 animate-fade-in-up">
-      <div className="p-8">
+    <div className="rounded-[26px] border border-white/60 bg-slate-100/90 shadow-2xl shadow-slate-950/15 backdrop-blur-xl animate-fade-in-up">
+      <div className="p-6 sm:p-8">
         {/* En-tête */}
         <div className="text-center mb-7">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-blue-100 rounded-2xl mb-4">
-            <PackagePlus className="text-blue-600" size={26} />
+          <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-100">
+            <PackagePlus className="text-cyan-700" size={26} />
           </div>
-          <h2 className="text-2xl font-bold text-slate-900">
+          <h2 className="text-[30px] font-bold tracking-[-0.04em] text-slate-950">
             {mode === 'create' ? 'Nouveau produit' : 'Modifier le produit'}
           </h2>
-          <p className="text-slate-500 text-sm mt-1">
+          <p className="mt-1 text-sm text-slate-600">
             {mode === 'create'
               ? 'Ajoutez un produit à votre catalogue'
               : 'Modifiez les informations du produit'}
@@ -136,7 +137,7 @@ const ProductForm = ({
           <div>
             <Label htmlFor="name">Nom du produit</Label>
             <div className="relative">
-              <Tag size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <span className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[10px] bg-slate-200/80 text-slate-500"><Tag size={16} /></span>
               <input
                 id="name"
                 type="text"
@@ -157,7 +158,7 @@ const ProductForm = ({
           <div>
             <Label htmlFor="thresholdValue">Valeur seuil</Label>
             <div className="relative">
-              <TriangleAlert size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <span className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[10px] bg-slate-200/80 text-slate-500"><TriangleAlert size={16} /></span>
               <input
                 id="thresholdValue"
                 type="number"
@@ -180,11 +181,11 @@ const ProductForm = ({
           <div>
             <Label htmlFor="measurementUnit">Unité de mesure</Label>
             <div className="relative">
-              <Ruler size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <span className="absolute left-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[10px] bg-slate-200/80 text-slate-500"><Ruler size={16} /></span>
               <select
                 id="measurementUnit"
                 name="measurementUnit"
-                className={`${fieldClass('measurementUnit')} appearance-none bg-white`}
+                className={`${fieldClass('measurementUnit')} appearance-none pl-12`}
                 value={formData.measurementUnit}
                 onChange={handleChange}
                 onBlur={handleBlur}
@@ -207,25 +208,21 @@ const ProductForm = ({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
+            className="mt-2 flex h-[54px] w-full items-center justify-between rounded-[15px] bg-slate-950 px-2.5 pl-5 text-sm font-semibold text-white shadow-lg shadow-slate-950/15 transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isSubmitting ? (
-              <>
-                <Loader2 size={17} className="animate-spin" />
-                {mode === 'create' ? 'Création en cours...' : 'Enregistrement...'}
-              </>
-            ) : (
-              <>
-                <PackagePlus size={17} />
-                {mode === 'create' ? 'Créer le produit' : 'Enregistrer les modifications'}
-              </>
-            )}
+            <span className="flex items-center gap-2">
+              {isSubmitting && <Loader2 size={17} className="animate-spin" />}
+              {isSubmitting ? (mode === 'create' ? 'Création en cours...' : 'Enregistrement...') : (mode === 'create' ? 'Créer le produit' : 'Enregistrer les modifications')}
+            </span>
+            <span className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-cyan-600">
+              {isSubmitting ? <Loader2 size={17} className="animate-spin" /> : <ArrowRight size={20} />}
+            </span>
           </button>
         </form>
 
         {/* Lien retour */}
-        <div className="text-center mt-5 text-sm">
-          <Link to={ROUTES.PRODUCTS} className="text-blue-600 font-semibold hover:underline">
+        <div className="mt-5 text-center text-sm">
+          <Link to={ROUTES.PRODUCTS} className="font-semibold text-slate-950 underline decoration-cyan-600 decoration-2 underline-offset-4 hover:text-cyan-700">
             Retour à la liste des produits
           </Link>
         </div>

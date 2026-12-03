@@ -188,7 +188,7 @@ const StockBatchesModal = ({ stock, onClose, onSuccess }) => {
 
           {/* Add / edit batch form */}
           {(mode === 'add' || mode === 'edit') && (
-            <form onSubmit={handleBatchSubmit} className="mb-4 p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-3">
+            <form onSubmit={handleBatchSubmit} className="mb-4 space-y-3 rounded-2xl border border-cyan-100 bg-cyan-50/50 p-4">
               <p className="text-xs font-semibold text-slate-700">
                 {mode === 'add' ? 'Nouveau lot de stock' : 'Modifier le lot'}
               </p>
@@ -200,8 +200,8 @@ const StockBatchesModal = ({ stock, onClose, onSuccess }) => {
                   <input type="number" step="0.01" min="0"
                     value={batchForm.quantity}
                     onChange={e => setBatchForm(f => ({ ...f, quantity: e.target.value }))}
-                    className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${
-                      errors.quantity ? 'border-red-400 focus:ring-red-100' : 'border-slate-300 focus:border-blue-500 focus:ring-blue-100'
+                    className={`h-11 w-full rounded-[14px] border bg-white/80 px-3 py-2 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2 ${
+                      errors.quantity ? 'border-red-400 focus:ring-red-100' : 'border-white focus:border-cyan-500 focus:ring-cyan-100'
                     }`} placeholder="0.00" disabled={saving} />
                   {errors.quantity && <p className="mt-1 text-[11px] text-red-500">{errors.quantity}</p>}
                 </div>
@@ -210,8 +210,8 @@ const StockBatchesModal = ({ stock, onClose, onSuccess }) => {
                   <input type="number" step="0.01" min="0"
                     value={batchForm.unitPrice}
                     onChange={e => setBatchForm(f => ({ ...f, unitPrice: e.target.value }))}
-                    className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${
-                      errors.unitPrice ? 'border-red-400 focus:ring-red-100' : 'border-slate-300 focus:border-blue-500 focus:ring-blue-100'
+                    className={`h-11 w-full rounded-[14px] border bg-white/80 px-3 py-2 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2 ${
+                      errors.unitPrice ? 'border-red-400 focus:ring-red-100' : 'border-white focus:border-cyan-500 focus:ring-cyan-100'
                     }`} placeholder="0.00" disabled={saving} />
                   {errors.unitPrice && <p className="mt-1 text-[11px] text-red-500">{errors.unitPrice}</p>}
                 </div>
@@ -220,7 +220,7 @@ const StockBatchesModal = ({ stock, onClose, onSuccess }) => {
                   <input type="date"
                     value={batchForm.entryDate}
                     onChange={e => setBatchForm(f => ({ ...f, entryDate: e.target.value }))}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:border-blue-500 focus:ring-blue-100"
+                    className="h-11 w-full rounded-[14px] border border-white bg-white/80 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-100"
                     disabled={saving} />
                 </div>
                 <div>
@@ -230,8 +230,8 @@ const StockBatchesModal = ({ stock, onClose, onSuccess }) => {
                   <input type="date"
                     value={batchForm.expirationDate}
                     onChange={e => setBatchForm(f => ({ ...f, expirationDate: e.target.value }))}
-                    className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${
-                      errors.expirationDate ? 'border-red-400 focus:ring-red-100' : 'border-slate-300 focus:border-blue-500 focus:ring-blue-100'
+                    className={`h-11 w-full rounded-[14px] border bg-white/80 px-3 py-2 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2 ${
+                      errors.expirationDate ? 'border-red-400 focus:ring-red-100' : 'border-white focus:border-cyan-500 focus:ring-cyan-100'
                     }`} disabled={saving} />
                   {errors.expirationDate && <p className="mt-1 text-[11px] text-red-500">{errors.expirationDate}</p>}
                 </div>
@@ -241,7 +241,7 @@ const StockBatchesModal = ({ stock, onClose, onSuccess }) => {
                 <input type="text" value={batchForm.notes}
                   onChange={e => setBatchForm(f => ({ ...f, notes: e.target.value }))}
                   placeholder="Ex: Livraison fournisseur..."
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:border-blue-500 focus:ring-blue-100"
+                  className="h-11 w-full rounded-[14px] border border-white bg-white/80 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-100"
                   disabled={saving} />
               </div>
               <div className="flex gap-2 pt-1">
@@ -259,7 +259,7 @@ const StockBatchesModal = ({ stock, onClose, onSuccess }) => {
 
           {/* Consume form */}
           {mode === 'consume' && (
-            <form onSubmit={handleConsumeSubmit} className="mb-4 p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-3">
+            <form onSubmit={handleConsumeSubmit} className="mb-4 space-y-3 rounded-2xl border border-rose-100 bg-rose-50/50 p-4">
               <p className="text-xs font-semibold text-slate-700">Consommer du stock</p>
               <p className="text-[11px] text-slate-500">
                 La quantité est automatiquement prélevée sur les lots les plus proches de leur date d'expiration.
@@ -271,8 +271,8 @@ const StockBatchesModal = ({ stock, onClose, onSuccess }) => {
                 <input type="number" step="0.01" min="0.01"
                   value={consumeForm.quantity}
                   onChange={e => setConsumeForm(f => ({ ...f, quantity: e.target.value }))}
-                  className={`w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${
-                    errors.quantity ? 'border-red-400 focus:ring-red-100' : 'border-slate-300 focus:border-blue-500 focus:ring-blue-100'
+                  className={`h-11 w-full rounded-[14px] border bg-white/80 px-3 py-2 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2 ${
+                    errors.quantity ? 'border-red-400 focus:ring-red-100' : 'border-white focus:border-rose-400 focus:ring-rose-100'
                   }`} placeholder="0.00" disabled={saving} />
                 {errors.quantity && <p className="mt-1 text-[11px] text-red-500">{errors.quantity}</p>}
               </div>
@@ -280,7 +280,7 @@ const StockBatchesModal = ({ stock, onClose, onSuccess }) => {
                 <label className="block text-[11px] font-semibold text-slate-600 mb-1">Notes (optionnel)</label>
                 <input type="text" value={consumeForm.notes}
                   onChange={e => setConsumeForm(f => ({ ...f, notes: e.target.value }))}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:border-blue-500 focus:ring-blue-100"
+                  className="h-11 w-full rounded-[14px] border border-white bg-white/80 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-100"
                   disabled={saving} />
               </div>
               <div className="flex gap-2 pt-1">

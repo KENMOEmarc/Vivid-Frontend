@@ -128,21 +128,21 @@ const OrderPaymentsModal = ({ order, onClose, onOrderChanged }) => {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
       <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-xl bg-white">
         {/* En-tête */}
-        <div className="relative overflow-hidden rounded-t-3xl bg-gradient-to-br from-slate-800 to-slate-900 px-6 pt-6 pb-5">
+        <div className="relative overflow-hidden rounded-t-3xl border-b border-indigo-100 bg-gradient-to-br from-indigo-50 to-blue-100 px-6 pb-5 pt-6">
           <div className="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/5" />
           <div className="relative flex items-start justify-between gap-3">
             <div>
-              <h2 className="font-bold text-white text-[15px] leading-tight flex items-center gap-2">
+              <h2 className="flex items-center gap-2 text-[15px] font-bold leading-tight text-slate-900">
                 <CreditCard size={16} /> Paiements — Commande #{order.id}
               </h2>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="mt-0.5 text-[11px] text-indigo-800">
                 Montant net dû : <span className="text-slate-200 font-semibold">{formatAmount(netAmountDue)}</span>
               </p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 text-slate-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors mt-0.5 flex-shrink-0"
+              className="mt-0.5 flex-shrink-0 rounded-lg p-1.5 text-indigo-700 transition-colors hover:bg-white hover:text-indigo-900"
             >
               <X size={16} />
             </button>
@@ -162,7 +162,7 @@ const OrderPaymentsModal = ({ order, onClose, onOrderChanged }) => {
               Cette commande est intégralement payée. Aucun nouveau paiement n'est nécessaire.
             </div>
           ) : (
-            <form onSubmit={handleRecord} className="rounded-lg border border-slate-200 bg-slate-50/60 p-3 space-y-2.5">
+            <form onSubmit={handleRecord} className="space-y-2.5 rounded-2xl border border-indigo-100 bg-indigo-50/40 p-3">
               <h3 className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Enregistrer un paiement</h3>
               <div className="grid grid-cols-2 gap-2">
                 <div>
@@ -174,7 +174,7 @@ const OrderPaymentsModal = ({ order, onClose, onOrderChanged }) => {
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     placeholder="0"
-                    className="w-full px-2.5 py-2 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400"
+                    className="h-11 w-full rounded-[14px] border border-white bg-white/80 px-2.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-100"
                     disabled={submitting}
                   />
                 </div>
@@ -183,7 +183,7 @@ const OrderPaymentsModal = ({ order, onClose, onOrderChanged }) => {
                   <select
                     value={method}
                     onChange={(e) => setMethod(e.target.value)}
-                    className="w-full px-2.5 py-2 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400 appearance-none"
+                    className="h-11 w-full appearance-none rounded-[14px] border border-white bg-white/80 px-2.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-100"
                     disabled={submitting}
                   >
                     {PAYMENT_METHODS.map((m) => (
@@ -198,7 +198,7 @@ const OrderPaymentsModal = ({ order, onClose, onOrderChanged }) => {
                     value={payerPhone}
                     onChange={(e) => setPayerPhone(e.target.value)}
                     placeholder="Optionnel"
-                    className="w-full px-2.5 py-2 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400"
+                    className="h-11 w-full rounded-[14px] border border-white bg-white/80 px-2.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-100"
                     disabled={submitting}
                   />
                 </div>
@@ -209,7 +209,7 @@ const OrderPaymentsModal = ({ order, onClose, onOrderChanged }) => {
                     value={transactionReference}
                     onChange={(e) => setReference(e.target.value)}
                     placeholder="Optionnel (unique)"
-                    className="w-full px-2.5 py-2 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-400"
+                    className="h-11 w-full rounded-[14px] border border-white bg-white/80 px-2.5 py-2 text-sm text-slate-900 shadow-sm focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-100"
                     disabled={submitting}
                   />
                 </div>
@@ -217,7 +217,7 @@ const OrderPaymentsModal = ({ order, onClose, onOrderChanged }) => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 transition-colors"
+                className="flex h-[50px] w-full items-center justify-center gap-2 rounded-[14px] bg-slate-950 px-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400"
               >
                 {submitting ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />}
                 Enregistrer le paiement

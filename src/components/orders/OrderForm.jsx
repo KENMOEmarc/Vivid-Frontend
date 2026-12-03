@@ -53,7 +53,7 @@ const isOrderLocked = (order) =>
 
 // ─── Styles de base compacts ──────────────────────────────────────────────────
 const INPUT_BASE = [
-  'w-full px-2.5 py-2 border rounded-lg text-xs transition-all duration-150',
+  'h-11 w-full rounded-[14px] border bg-white/80 px-2.5 py-2 text-sm text-slate-900 shadow-sm shadow-slate-900/[0.03] transition-all duration-150',
   'focus:outline-none focus:ring-2 disabled:bg-slate-50 disabled:cursor-not-allowed',
 ].join(' ')
 
@@ -62,7 +62,7 @@ const inputClass = (name, formData, fieldErrors) => {
   const hasError = Boolean(fieldErrors[name])
   if (hasError) return `${INPUT_BASE} border-red-400 focus:border-red-400 focus:ring-red-100 bg-red-50`
   if (hasValue) return `${INPUT_BASE} border-emerald-400 focus:border-emerald-400 focus:ring-emerald-100`
-  return `${INPUT_BASE} border-slate-300 focus:border-indigo-400 focus:ring-indigo-100`
+  return `${INPUT_BASE} border-white focus:border-violet-400 focus:ring-violet-100`
 }
 
 // ─── État initial ──────────────────────────────────────────────────────────────
@@ -227,7 +227,7 @@ const OrderForm = ({ mode = 'create', order = null, onSubmit, isSubmitting = fal
     <form onSubmit={handleSubmit} noValidate className="space-y-3">
 
       {/* Client */}
-      <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-3">
+      <div className="rounded-2xl border border-sky-100 bg-sky-50/50 p-3">
         <SectionTitle>Client</SectionTitle>
         <FieldWrapper
           label="Nom d'utilisateur"
@@ -259,7 +259,7 @@ const OrderForm = ({ mode = 'create', order = null, onSubmit, isSubmitting = fal
       </div>
 
       {/* Dates + Statuts */}
-      <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-3">
+      <div className="rounded-2xl border border-violet-100 bg-violet-50/40 p-3">
         <SectionTitle>Dates et statuts</SectionTitle>
         <div className="grid grid-cols-2 gap-2">
           {isEdit && (
@@ -368,7 +368,7 @@ const OrderForm = ({ mode = 'create', order = null, onSubmit, isSubmitting = fal
       </div>
 
       {/* Infos supplémentaires */}
-      <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-3">
+      <div className="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-3">
         <SectionTitle>Informations supplémentaires</SectionTitle>
         <FieldWrapper
           label="Adresse de livraison"
@@ -414,7 +414,7 @@ const OrderForm = ({ mode = 'create', order = null, onSubmit, isSubmitting = fal
 
       {/* Remise & fidélité — édition uniquement, plus de repli "options avancées" */}
       {isEdit && (
-        <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-3">
+        <div className="rounded-2xl border border-amber-100 bg-amber-50/40 p-3">
           <SectionTitle>Remise et fidélité</SectionTitle>
           <div className="grid grid-cols-2 gap-2">
             <FieldWrapper label="Remise (FCFA)" error={fieldErrors.discountAmount} hint="Optionnel">
@@ -463,11 +463,11 @@ const OrderForm = ({ mode = 'create', order = null, onSubmit, isSubmitting = fal
         type="submit"
         disabled={isSubmitting}
         className={[
-          'w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg',
-          'text-xs font-semibold transition-all active:scale-[0.98]',
+          'flex h-[54px] w-full items-center justify-center gap-2 rounded-[15px] px-4',
+          'text-sm font-semibold shadow-lg transition-all active:scale-[0.98]',
           isSubmitting
-            ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-            : 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm',
+            ? 'cursor-not-allowed bg-slate-200 text-slate-400'
+            : 'bg-slate-950 text-white shadow-slate-950/15 hover:bg-slate-800',
         ].join(' ')}
       >
         {isSubmitting && <Loader2 size={12} className="animate-spin" />}
